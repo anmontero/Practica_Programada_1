@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+    <h3>
+        Estudiantes del curso:
+        <span th:text="${curso.nombre}"></span>
+    </h3>
+
+    <p>
+        Total:
+        <span th:text="${totalEstudiantes}"></span>
+    </p>
+
+    <table class="table table-striped" th:if="${estudiantes != null and !estudiantes.empty}">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>[[#{estudiante.nombre}]]</th>
+                <th>[[#{estudiante.correo}]]</th>
+                <th>[[#{estudiante.edad}]]</th>
+                <th>[[#{estudiante.estado}]]</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${estudiantes}">
+                <td th:text="${e.idEstudiante}"></td>
+                <td th:text="${e.nombre}"></td>
+                <td th:text="${e.correo}"></td>
+                <td th:text="${e.edad}"></td>
+                <td th:text="${e.estado} ? 'Activo' : 'Inactivo'"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center p-2" th:if="${estudiantes == null or estudiantes.empty}">
+        <span>[[#{lista.vacia}]]</span>
+    </div>
+
+    <a class="btn btn-primary mt-3" th:href="@{/curso/listado}">[[#{accion.regresar}]]</a>
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>
